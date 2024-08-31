@@ -2,7 +2,7 @@ Welcome to the NAS wiki!
 
 # Recovering data
 
-My NAS has been stopped woking. I had 2 RAID-1 Volumes, so I moved 1 disk from each volume to a PC running Ubuntu. I run `lsblk -f` whic showed the followings:
+My NAS has been stopped woking. I had 2 RAID-1 Volumes, so I moved 1 disk from each volume to a PC running Ubuntu. I run `lsblk -f` which showed the followings:
 
 sdb                                                                                               
 ├─sdb1 linux_raid_member 1.2   bt:3           c880c6d2-0181-d3aa-3fef-b0fff5f7a5ee                
@@ -15,9 +15,9 @@ sdc
 ├─sdc3 linux_raid_member 1.2   Sophy:126      e7fbbf52-7e74-1870-aadf-c8faba1e5bcd                
 └─sdc4 linux_raid_member 1.2   AS6204T-46D7:1 7b9a0243-dfca-39e1-8a45-f5657686734e                
 
-Mounting sdb4 and sdc4 was failing, it said it cannot mount linux_raid_member filesystem type.
+Mounting sdb4 and sdc4 was failing, it said it cannot mount linux_raid_member filesystem type. I found this [Linuxquestions](https://www.linuxquestions.org/questions/linux-newbie-8/problems-mounting-partition-from-a-linux-raid-array-raid-1-using-mdadm-4175632478/page2.html) thread and tried fixing it. 
 
-Then I run `mdadm --assemble --scan` and after that `lsblk -f` looked differently:
+I run `mdadm --assemble --scan` and after that `lsblk -f` looked differently:
 
 sdb                                                                                                  
 ├─sdb1    linux_raid_member 1.2   bt:3           c880c6d2-0181-d3aa-3fef-b0fff5f7a5ee                
@@ -35,6 +35,5 @@ sdc
 │ └─md126 swap              1                    faf239ca-f8f0-4545-af87-6242eaab4298                
 └─sdc4    linux_raid_member 1.2   AS6204T-46D7:1 7b9a0243-dfca-39e1-8a45-f5657686734e                
   └─md1   ext4              1.0                  6f489b4d-e119-42b4-8c3e-13c3f25c0556                
-sr0                                                                                                  
 
-
+Now tried to mount again
