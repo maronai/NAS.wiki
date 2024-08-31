@@ -15,3 +15,26 @@ sdc
 ├─sdc3 linux_raid_member 1.2   Sophy:126      e7fbbf52-7e74-1870-aadf-c8faba1e5bcd                
 └─sdc4 linux_raid_member 1.2   AS6204T-46D7:1 7b9a0243-dfca-39e1-8a45-f5657686734e                
 
+Mounting sdb4 and sdc4 was failing, it said it cannot mount linux_raid_member filesystem type.
+
+Then I run `mdadm --assemble --scan` and after that `lsblk -f` looked differently:
+
+sdb                                                                                                  
+├─sdb1    linux_raid_member 1.2   bt:3           c880c6d2-0181-d3aa-3fef-b0fff5f7a5ee                
+├─sdb2    linux_raid_member 1.2   AS6204T-46D7:0 36c364b7-c2d1-24e3-f7cc-9f44cdc7614f                
+│ └─md0   ext4              1.0                  44713e1c-d348-4c5f-a1fc-667f151b0ed6                
+├─sdb3    linux_raid_member 1.2   Sophy:126      e7fbbf52-7e74-1870-aadf-c8faba1e5bcd                
+│ └─md126 swap              1                    faf239ca-f8f0-4545-af87-6242eaab4298                
+└─sdb4    linux_raid_member 1.2   Sophy:2        80801099-1c64-75b7-fd06-312f62d19a40                
+  └─md2   ext4              1.0                  9fe031f7-b465-475e-98aa-d7da45951405                
+sdc                                                                                                  
+├─sdc1                                                                                               
+├─sdc2    linux_raid_member 1.2   AS6204T-46D7:0 36c364b7-c2d1-24e3-f7cc-9f44cdc7614f                
+│ └─md0   ext4              1.0                  44713e1c-d348-4c5f-a1fc-667f151b0ed6                
+├─sdc3    linux_raid_member 1.2   Sophy:126      e7fbbf52-7e74-1870-aadf-c8faba1e5bcd                
+│ └─md126 swap              1                    faf239ca-f8f0-4545-af87-6242eaab4298                
+└─sdc4    linux_raid_member 1.2   AS6204T-46D7:1 7b9a0243-dfca-39e1-8a45-f5657686734e                
+  └─md1   ext4              1.0                  6f489b4d-e119-42b4-8c3e-13c3f25c0556                
+
+
+
