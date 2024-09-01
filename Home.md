@@ -114,3 +114,22 @@ mdadm: stopped /dev/md2
 > mdadm: giving up.
 
 `mdadm --assemble --run --force --update=resync /dev/md2 /dev/sdb4 /dev/sda4`
+
+Did not really help, the RAID started with some of the disks but not all.
+
+Running the command `mdadm --manage /dev/md0 --add /dev/sde2` addedd the missing disk and started recovery.
+
+Personalities : [raid1] [raid0] [raid6] [raid5] [raid4] [raid10] 
+md2 : active raid1 sda4[1]
+      5855934464 blocks super 1.2 [2/1] [_U]
+      
+md126 : active raid1 sdf3[0] sdb3[4] sda3[5] sde3[6]
+      2095104 blocks super 1.2 [4/4] [UUUU]
+      
+md0 : active raid1 sde2[6] sdb2[4] sdf2[0] sda2[5]
+      2095104 blocks super 1.2 [4/3] [UU_U]
+      [=========>...........]  recovery = 45.2% (949440/2095104) finish=0.1min speed=158240K/sec
+      
+md1 : active raid1 sdf4[0]
+      7809438720 blocks super 1.2 [2/1] [U_]
+
