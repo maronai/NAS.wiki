@@ -43,6 +43,7 @@ After that I added all the discs to my linux machine. mdadm did his magic and st
 `cat / proc/mdstat`
 
 > Personalities : [raid1] [raid0] [raid6] [raid5] [raid4] [raid10] 
+>
 > md2 : active raid1 sda4[1]
 >       5855934464 blocks super 1.2 [2/1] [_U]
 >       
@@ -59,30 +60,30 @@ After that I added all the discs to my linux machine. mdadm did his magic and st
 
 `mdadm -D /dev/md2`
 
-/dev/md2:
-           Version : 1.2
-     Creation Time : Mon Aug 31 21:30:06 2020
-        Raid Level : raid1
-        Array Size : 5855934464 (5.45 TiB 6.00 TB)
-     Used Dev Size : 5855934464 (5.45 TiB 6.00 TB)
-      Raid Devices : 2
-     Total Devices : 1
-       Persistence : Superblock is persistent
+> /dev/md2:
+>            Version : 1.2
+>      Creation Time : Mon Aug 31 21:30:06 2020
+>         Raid Level : raid1
+>         Array Size : 5855934464 (5.45 TiB 6.00 TB)
+>      Used Dev Size : 5855934464 (5.45 TiB 6.00 TB)
+>       Raid Devices : 2
+>      Total Devices : 1
+>        Persistence : Superblock is persistent
 
-       Update Time : Sun Sep  1 05:38:22 2024
-             State : clean, degraded 
-    Active Devices : 1
-   Working Devices : 1
-    Failed Devices : 0
-     Spare Devices : 0
+>        Update Time : Sun Sep  1 05:38:22 2024
+>              State : clean, degraded 
+>     Active Devices : 1
+>    Working Devices : 1
+>     Failed Devices : 0
+>      Spare Devices : 0
 
-Consistency Policy : resync
+> Consistency Policy : resync
 
-              Name : Sophy:2
-              UUID : 80801099:1c6475b7:fd06312f:62d19a40
-            Events : 493
+>               Name : Sophy:2
+>               UUID : 80801099:1c6475b7:fd06312f:62d19a40
+>             Events : 493
 
-    Number   Major   Minor   RaidDevice State
-       -       0        0        0      removed
-       1       8        4        1      active sync   /dev/sda4
+>     Number   Major   Minor   RaidDevice State
+>        -       0        0        0      removed
+>        1       8        4        1      active sync   /dev/sda4
 
