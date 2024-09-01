@@ -17,6 +17,8 @@ sdc
 
 Mounting sdb4 and sdc4 was failing, it said it cannot mount linux_raid_member filesystem type. I found this [Linuxquestions](https://www.linuxquestions.org/questions/linux-newbie-8/problems-mounting-partition-from-a-linux-raid-array-raid-1-using-mdadm-4175632478/page2.html) thread and tried fixing it. 
 
+I unstalled mdadm `apt install mdadm`
+
 I run `mdadm --assemble --scan` and after that `lsblk -f` looked differently:
 
 sdb                                                                                                  
@@ -36,4 +38,51 @@ sdc
 └─sdc4    linux_raid_member 1.2   AS6204T-46D7:1 7b9a0243-dfca-39e1-8a45-f5657686734e                
   └─md1   ext4              1.0                  6f489b4d-e119-42b4-8c3e-13c3f25c0556                
 
-Now tried to mount again
+After that I added all the discs to my linux machine. mdadm did his magic and started all RAIDs at boot. The problem I faced was that the volumes were degraded.
+
+`cat / proc/mdstat`
+
+Personalities : [raid1] [raid0] [raid6] [raid5] [raid4] [raid10] 
+md2 : active raid1 sda4[1]
+      5855934464 blocks super 1.2 [2/1] [_U]
+      
+md126 : active raid1 sdf3[0] sdb3[4] sda3[5] sde3[6]
+      2095104 blocks super 1.2 [4/4] [UUUU]
+      
+md0 : active raid1 sdf2[0] sda2[5]
+      2095104 blocks super 1.2 [4/2] [U__U]
+      
+md1 : active raid1 sdf4[0]
+      7809438720 blocks super 1.2 [2/1] [U_]
+      
+unused devices: <none>
+
+`mdadm -D /dev/md2`
+
+/dev/md2:
+           Version : 1.2
+     Creation Time : Mon Aug 31 21:30:06 2020
+        Raid Level : raid1
+        Array Size : 5855934464 (5.45 TiB 6.00 TB)
+     Used Dev Size : 5855934464 (5.45 TiB 6.00 TB)
+      Raid Devices : 2
+     Total Devices : 1
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Sep  1 05:38:22 2024
+             State : clean, degraded 
+    Active Devices : 1
+   Working Devices : 1
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : resync
+
+              Name : Sophy:2
+              UUID : 80801099:1c6475b7:fd06312f:62d19a40
+            Events : 493
+
+    Number   Major   Minor   RaidDevice State
+       -       0        0        0      removed
+       1       8        4        1      active sync   /dev/sda4
+
