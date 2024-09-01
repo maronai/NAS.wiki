@@ -89,5 +89,5 @@ After that I added all the discs to my linux machine. mdadm did his magic and st
 
 # Rebuilding RAID
 
-`mdadm --stop /dev/md2`
-`mdadm --assemble --run --force --update=resync /dev/md2 /dev/sdb4 /dev/sda4`
+`mdadm --stop /dev/md2
+mdadm --assemble --run --force --update=resync /dev/md2 /dev/sdb4 /dev/sda4`
