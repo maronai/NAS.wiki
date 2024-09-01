@@ -42,20 +42,20 @@ After that I added all the discs to my linux machine. mdadm did his magic and st
 
 `cat / proc/mdstat`
 
-Personalities : [raid1] [raid0] [raid6] [raid5] [raid4] [raid10] 
-md2 : active raid1 sda4[1]
-      5855934464 blocks super 1.2 [2/1] [_U]
-      
-md126 : active raid1 sdf3[0] sdb3[4] sda3[5] sde3[6]
-      2095104 blocks super 1.2 [4/4] [UUUU]
-      
-md0 : active raid1 sdf2[0] sda2[5]
-      2095104 blocks super 1.2 [4/2] [U__U]
-      
-md1 : active raid1 sdf4[0]
-      7809438720 blocks super 1.2 [2/1] [U_]
-      
-unused devices: <none>
+> Personalities : [raid1] [raid0] [raid6] [raid5] [raid4] [raid10] 
+> md2 : active raid1 sda4[1]
+>       5855934464 blocks super 1.2 [2/1] [_U]
+>       
+> md126 : active raid1 sdf3[0] sdb3[4] sda3[5] sde3[6]
+>       2095104 blocks super 1.2 [4/4] [UUUU]
+>       
+> md0 : active raid1 sdf2[0] sda2[5]
+>       2095104 blocks super 1.2 [4/2] [U__U]
+>       
+> md1 : active raid1 sdf4[0]
+>       7809438720 blocks super 1.2 [2/1] [U_]
+>       
+> unused devices: <none>
 
 `mdadm -D /dev/md2`
 
