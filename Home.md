@@ -87,3 +87,4 @@ After that I added all the discs to my linux machine. mdadm did his magic and st
 >        -       0        0        0      removed
 >        1       8        4        1      active sync   /dev/sda4
 
+# Rebuilding RAID
