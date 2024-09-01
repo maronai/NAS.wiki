@@ -91,4 +91,16 @@ After that I added all the discs to my linux machine. mdadm did his magic and st
 
 `mdadm --stop /dev/md2`
 
+mdadm: stopped /dev/md2
+
 `mdadm --assemble --run --force --update=resync /dev/md2 /dev/sdb4 /dev/sda4`
+
+mdadm: /dev/md/2 has been started with 1 drive (out of 2).
+mdadm: Found some drive for an array that is already active: /dev/md/0
+mdadm: giving up.
+mdadm: Found some drive for an array that is already active: /dev/md/1
+mdadm: giving up.
+mdadm: Found some drive for an array that is already active: /dev/md/0
+mdadm: giving up.
+mdadm: Found some drive for an array that is already active: /dev/md/1
+mdadm: giving up.
